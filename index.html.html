@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy 18th Birthday Diệu Hiền! 🌸</title>
+
+  <!-- Google Fonts tiếng Việt chuẩn -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Comfortaa:wght@600;700&family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation & Canvas Confetti -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --primary-pink: #ff6b8b;
+      --deep-pink: #d84b74;
+      --soft-pink: #ffd1dc;
+      --card-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fff2f6 0%, #ffe8ef 50%, #fff0f5 100%);
+      color: #444;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* 1. MÀN HÌNH MỞ ĐẦU */
+    #gate-screen {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle, #ffe4ec 0%, #ffccd8 100%);
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
+
+    .gift-btn {
+      font-size: 92px;
+      cursor: pointer;
+      animation: giftBounce 1.8s infinite ease-in-out;
+      border: none;
+      background: none;
+      outline: none;
+      filter: drop-shadow(0 15px 25px rgba(230, 92, 130, 0.45));
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: scale(1) translateY(0); }
+      30% { transform: scale(1.15) translateY(-20px) rotate(-6deg); }
+      60% { transform: scale(1.1) translateY(-10px) rotate(6deg); }
+    }
+
+    .gate-title {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--deep-pink);
+      margin-top: 24px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .gate-subtitle {
+      color: #666;
+      font-size: 15px;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    /* 2. ĐĨA THAN NHẠC NỔI */
+    #music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px 6px 8px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(230, 92, 130, 0.3);
+      border: 1px solid #ffccd5;
+      cursor: pointer;
+    }
+
+    .music-disc {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 15px;
+      animation: spin 3s linear infinite;
+    }
+    .disc-paused { animation-play-state: paused; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* NỘI DUNG CHÍNH */
+    #main-content {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 20px 14px 80px 14px;
+    }
+
+    /* BỐ CỤC 1: BÌA MAGAZINE HERO */
+    .hero-magazine {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 16px;
+      margin-bottom: 25px;
+      box-shadow: 0 12px 35px rgba(255, 182, 193, 0.35);
+      border: 2px solid #fff;
+    }
+
+    .hero-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ffd1dc;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hero-top-bar .edition-tag {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 2px;
+      color: var(--deep-pink);
+    }
+
+    .hero-top-bar .date-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #888;
+    }
+
+    .hero-img-box {
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .hero-img-box img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-caption {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--deep-pink);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* BỐ CỤC 2: MASONRY MEMORY WALL */
+    .memory-wall-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .memory-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 8px 20px rgba(255, 182, 193, 0.28);
+      border: 1px solid #ffe4ec;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .memory-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      background: #fff5f8;
+    }
+
+    .memory-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--deep-pink);
+      margin-top: 8px;
+    }
+
+    /* BỐ CỤC 3: CAROUSEL STUDIO (SLIDER ẢNH TƯƠNG TÁC) */
+    .carousel-studio {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 22px 14px;
+      margin: 25px 0;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+      border: 2px solid #fff;
+      text-align: center;
+    }
+
+    .studio-slider-container {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff5f8;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .studio-slide {
+      display: none;
+      width: 100%;
+      height: auto;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+
+    .studio-slide.active {
+      display: block;
+    }
+
+    .slider-nav-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .nav-arrow-btn {
+      background: #ffffff;
+      border: 1px solid #ffd1dc;
+      color: var(--deep-pink);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: all 0.2s;
+    }
+    .nav-arrow-btn:active {
+      transform: scale(0.9);
+      background: var(--primary-pink);
+      color: #fff;
+    }
+
+    /* PHONG CÁCH CÁC HỘP QUOTE */
+    .quote-box-pill {
+      background: linear-gradient(135deg, #ffffff, #ffeaf0);
+      border-left: 5px solid #ff7597;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 20px 0;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #555;
+      box-shadow: 0 6px 18px rgba(255, 182, 193, 0.25);
+    }
+
+    .quote-box-pill strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: var(--deep-pink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .section-header {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--deep-pink);
+      text-align: center;
+      margin: 28px 0 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* BỐ CỤC 4: TÂM THƯ VINTAGE & QUOTE ĐẶC BIỆT */
+    .letter-envelope-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 24px 16px;
+      margin: 28px 0;
+      box-shadow: 0 12px 35px rgba(255, 182, 193, 0.35);
+      border: 2px solid #fff;
+    }
+
+    .letter-paper {
+      background: #fff9fb;
+      border: 2px dashed #f69fb6;
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: justify;
+      line-height: 1.85;
+      font-size: 15px;
+      color: #444;
+    }
+
+    .letter-paper p {
+      margin-bottom: 14px;
+    }
+
+    .highlight-name {
+      color: var(--deep-pink);
+      font-weight: 700;
+    }
+
+    .thought-callout {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      border-left: 4px solid var(--primary-pink);
+      font-style: italic;
+      color: #666;
+    }
+
+    .quote-highlight-banner {
+      background: linear-gradient(135deg, #ff7597 0%, #e65c82 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin: 22px 0 16px 0;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(230, 92, 130, 0.35);
+    }
+
+    .quote-highlight-banner p {
+      font-family: 'Comfortaa', cursive;
+      font-size: 16.5px;
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    /* BỐ CỤC 5: TƯỜNG TÌNH THÂN GIA ĐÌNH */
+    .family-showcase {
+      background: linear-gradient(180deg, #ffffff 0%, #fff0f4 100%);
+      border: 2px solid #ffd1dc;
+      border-radius: 28px;
+      padding: 24px 14px;
+      text-align: center;
+      margin: 30px 0;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.3);
+    }
+
+    .family-img-wrap {
+      background: #fff;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 6px 20px rgba(255, 182, 193, 0.25);
+      margin: 14px 0;
+    }
+
+    .family-img-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      border-radius: 14px;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* HIỆU ỨNG NEON GLOW CHO THÔNG ĐIỆP GIA ĐÌNH */
+    .special-glow-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-top: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(230, 92, 130, 0.25);
+      border: 2px solid transparent;
+      overflow: hidden;
+    }
+
+    .special-glow-card::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 24px;
+      background: linear-gradient(45deg, #ff7597, #ffd166, #ff8da1, #a0c4ff, #ff7597);
+      background-size: 300% 300%;
+      z-index: -1;
+      animation: borderGlow 6s ease infinite;
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glow-header {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--deep-pink);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .glow-body {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: #4a4a4a;
+      text-align: justify;
+    }
+
+    /* BỐ CỤC 6: BÁNH KEM & ĐIỀU ƯỚC TUỔI 18 */
+    .cake-ritual-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(255, 182, 193, 0.4);
+      margin-top: 30px;
+      border: 2px solid #ffe4ec;
+    }
+
+    .candle-btn {
+      font-size: 72px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      animation: candleFlicker 1.5s infinite alternate;
+      outline: none;
+    }
+
+    @keyframes candleFlicker {
+      0% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 10px #ffd166); }
+      100% { transform: scale(1.08) rotate(2deg); filter: drop-shadow(0 0 25px #ff9e00); }
+    }
+
+    .floating-item {
+      position: fixed;
+      top: -20px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 10;
+      animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- Audio nhạc nền -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="nhac.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Nút điều khiển nhạc nổi -->
+  <div id="music-btn" onclick="toggleMusic()">
+    <div class="music-disc" id="disc">🎵</div>
+    <span style="font-size: 12.5px; color: var(--deep-pink); font-weight: 600;">Giai điệu sinh nhật</span>
+  </div>
+
+  <!-- 1. MÀN HÌNH MỞ ĐẦU -->
+  <div id="gate-screen">
+    <button class="gift-btn" onclick="openBirthdayStory()">🎁</button>
+    <div class="gate-title">Gửi tặng Diệu Hiền ✨</div>
+    <div class="gate-subtitle">
+      Hành trình rực rỡ tuổi 18 đang chờ đón em.<br>
+      <strong>Chạm vào hộp quà để mở nhé! 🌸</strong>
+    </div>
+  </div>
+
+  <!-- NỘI DUNG CUỘN TRANG MAGAZINE -->
+  <main id="main-content">
+
+    <!-- CHAPTER 1: BÌA MAGAZINE HERO -->
+    <section class="hero-magazine" data-aos="fade-up">
+      <div class="hero-top-bar">
+        <span class="edition-tag">SPECIAL 18TH</span>
+        <span class="date-tag">23.08.2008 — 23.08.2026</span>
+      </div>
+      
+      <div class="hero-img-box">
+        <img src="anh1.jpg" onerror="this.src='1787366087100_5631322097826560292_5631322097826560292_6a5603a5d47d431801d112849fbb31d2.jpg'" alt="Diệu Hiền">
+      </div>
+      <div class="hero-caption">
+        Diệu Hiền — Tuổi 18 dịu dàng và tỏa sáng ✨
+      </div>
+    </section>
+
+    <!-- QUOTE 1 -->
+    <div class="quote-box-pill" data-aos="fade-up">
+      <strong>🌸 TUỔI 18 RỰC RỠ:</strong>
+      "18 tuổi không phải là lúc để sợ hãi những điều chưa biết, mà là tấm vé thông hành để em tự tay vẽ nên chân trời của riêng mình. Hãy luôn kiêu hãnh và rạng ngời như ánh ban mai!"
+    </div>
+
+    <!-- CHAPTER 2: MEMORY WALL (LƯỚI ẢNH ĐAN XEN) -->
+    <section>
+      <div class="section-header" data-aos="fade-up">
+        <span>🌷</span> KHOẢNH KHẮC THANH XUÂN
+      </div>
+
+      <div class="memory-wall-grid">
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="100">
+          <img src="anh6.jpg" onerror="this.src='1787368886104_5631322097826560292_5631322097826560292_82fd3f6a43e48b7dc3ce3224431a27b4.jpg'" alt="Hạc giấy">
+          <div class="memory-tag">Ước mơ tuổi học trò 🕊️</div>
+        </div>
+
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="200">
+          <img src="anh3.jpg" onerror="this.src='1787366087163_5631322097826560292_5631322097826560292_453b773b2aa7eafd587b624e6046b842.jpg'" alt="Đón nắng">
+          <div class="memory-tag">Đón lấy tương lai ☁️</div>
+        </div>
+
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="150">
+          <img src="anh4.jpg" onerror="this.src='1787366087069_5631322097826560292_5631322097826560292_e2804fad610f26843272db981574963f.jpg'" alt="Hành lang">
+          <div class="memory-tag">An yên dịu dàng 🍃</div>
+        </div>
+
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="250">
+          <img src="anh5.jpg" onerror="this.src='1787366087137_5631322097826560292_5631322097826560292_63e68f26b5c2e802a26047216a7b0b33.jpg'" alt="Trái tim">
+          <div class="memory-tag">Gửi trọn yêu thương 💕</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE 2 -->
+    <div class="quote-box-pill" data-aos="fade-up">
+      <strong>✨ GỬI NỤ CƯỜI CỦA EM:</strong>
+      "Thế giới rộng lớn có thể đôi lúc ồn ào và vội vã, nhưng chỉ cần em giữ cho mình sự lương thiện và một trái tim ấm áp, bình yên sẽ tự tìm đến bên em."
+    </div>
+
+    <!-- CHAPTER 3: STUDIO SLIDER (CỘT MỐC TRƯỞNG THÀNH) -->
+    <section class="carousel-studio" data-aos="fade-up">
+      <div class="section-header" style="margin-top: 0;">
+        <span>🎓</span> CỘT MỐC TỰ HÀO
+      </div>
+
+      <div class="studio-slider-container">
+        <img class="studio-slide active" src="anh2.jpg" onerror="this.src='1787366087188_5631322097826560292_5631322097826560292_e67f44dfd16d07eab8b4799489d453a6.jpg'" alt="Lễ tốt nghiệp">
+        <img class="studio-slide" src="anh7.jpg" onerror="this.src='1787368886127_5631322097826560292_5631322097826560292_1e1f47585562edee15164fbdea3ef619.jpg'" alt="Tai nghe cá tính">
+      </div>
+
+      <div id="slide-caption" style="font-size: 14.5px; font-weight: 700; color: var(--deep-pink); margin-top: 12px;">
+        Tự tin bước qua cánh cửa trưởng thành 📖
+      </div>
+
+      <div class="slider-nav-btns">
+        <button class="nav-arrow-btn" onclick="prevSlide()">❮</button>
+        <button class="nav-arrow-btn" onclick="nextSlide()">❯</button>
+      </div>
+    </section>
+
+    <!-- QUOTE 3 -->
+    <div class="quote-box-pill" data-aos="fade-up">
+      <strong>💫 NIỀM TIN PHÍA TRƯỚC:</strong>
+      "Mỗi bước đi của ngày hôm nay đều là nền móng cho thành công ngày mai. Đừng bao giờ nghi ngờ khả năng của chính mình, bởi vì em giỏi giang và mạnh mẽ hơn em nghĩ rất nhiều!"
+    </div>
+
+    <!-- CHAPTER 4: TÂM THƯ VÀ LỜI CHÚC CẬP NHẬT -->
+    <section class="letter-envelope-card" data-aos="fade-up">
+      <div class="section-header" style="margin-top: 0;">
+        <span>💌</span> GỬI DIỆU HIỀN
+      </div>
+
+      <div class="letter-paper">
+        <p>Chúc <span class="highlight-name">Diệu Hiền</span> của tuổi 18 luôn thật mạnh khỏe, vui vẻ và tràn đầy năng lượng để bước vào những ngày tháng mới, gặp gỡ những con người mới, khám phá những điều mới mẻ và viết nên thật nhiều kỷ niệm đẹp cho tuổi trẻ của mình.</p>
+        
+        <p>18 tuổi cũng là lúc em bắt đầu bước ra khỏi những điều quen thuộc, đến một môi trường mới và dần học cách tự lập, tự lựa chọn và tự chịu trách nhiệm cho những điều mình lựa chọn. Chắc chắn sẽ có những ngày em thấy mọi thứ thật mới mẻ, có những lúc mệt mỏi hay yếu lòng. Nhưng nếu có những ngày như thế, đừng quên rằng <span class="highlight-name">phía sau em vẫn luôn có gia đình</span>. Em không cần phải lúc nào cũng mạnh mẽ, bởi dù em đi đâu, làm gì, gia đình vẫn sẽ luôn là nơi em có thể trở về.</p>
+        
+        <p>Còn về ngôi trường sắp tới em sẽ theo học, dẫu đó không phải là ngôi trường em đã từng ao ước và mong chờ bấy lâu. Nhưng mong em sẽ thử đón nhận nó bằng một tâm thế thật nhẹ nhàng và tích cực. Hãy cứ học, cứ trải nghiệm, cứ gặp gỡ những người mới và cho bản thân một cơ hội để khám phá những điều mà hiện tại em chưa thể nhìn thấy.</p>
+        
+        <div class="thought-callout">
+          “Có thể hôm nay em vẫn nghĩ: ‘Đây không phải nơi mình muốn đến.’”
+        </div>
+
+        <p>Nhưng biết đâu vài năm nữa, khi nhìn lại, em sẽ nhận ra rằng đó lại chính là một đoạn đường cần thiết để đưa em đến nơi mình thực sự thuộc về.</p>
+      </div>
+
+      <!-- BANNER CÂU NÓI ẨN DỤ HOA NỞ -->
+      <div class="quote-highlight-banner" data-aos="zoom-in" data-aos-duration="850">
+        <p>“ Đôi khi, hoa không nở ở nơi ta dự tính, nhưng lại nở rực rỡ ở một góc vườn bất ngờ. ” 🌸</p>
+      </div>
+
+      <div class="letter-paper" style="margin-top: 14px;">
+        <p>Vì vậy, đừng quá lo lắng về việc mọi thứ có đang diễn ra đúng như những gì em từng nghĩ hay không. Cuộc sống vốn đâu phải lúc nào cũng đi theo con đường mình đã vẽ sẵn. Chỉ cần em vẫn cố gắng, vẫn tử tế với chính mình, vẫn dũng cảm bước tiếp, rồi sẽ có lúc em hiểu vì sao mình đã đi qua những ngày tháng này.</p>
+        <p style="font-weight: 700; color: var(--deep-pink); text-align: center; margin-bottom: 6px;">Tuổi 18, cứ mạnh dạn bước đi nhé. ✨</p>
+        <p style="text-align: center; color: #666; font-size: 14px;">Phía trước còn rất nhiều điều đang chờ em khám phá.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: TƯỜNG TÌNH THÂN GIA ĐÌNH -->
+    <section class="family-showcase" data-aos="zoom-in" data-aos-duration="1000">
+      <div class="section-header" style="margin-top: 0;">
+        <span>🏡</span> ĐIỂM TỰA BÌNH YÊN
+      </div>
+
+      <!-- Ảnh 3 chị em -->
+      <div class="family-img-wrap">
+        <img src="chi_em.jpg" onerror="this.src='1787366242724_5631322097826560292_5631322097826560292_17b915fe29255ea9eff3f11549a06310.jpg'" alt="3 chị em">
+      </div>
+
+      <!-- Ảnh cả gia đình -->
+      <div class="family-img-wrap" style="margin-top: 18px;">
+        <img src="gia_dinh.jpg" onerror="this.src='1787368286611_5631322097826560292_5631322097826560292_142ac8040cf8614ad85fa1ec301d5dc2.jpg'" alt="Cả gia đình">
+      </div>
+
+      <!-- THÔNG ĐIỆP GIA ĐÌNH NEON GLOW -->
+      <div class="special-glow-card" data-aos="fade-up" data-aos-duration="900">
+        <div class="glow-header">
+          <span>🏡</span> Có một điều sẽ không thay đổi ✨
+        </div>
+        <div class="glow-body">
+          Em có thể bước vào những môi trường mới, gặp những người mới và đi thật xa. Nhưng có một nơi lúc nào cũng ở đó.
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: NGHI THỨC THỔI NẾN SINH NHẬT -->
+    <section class="cake-ritual-card" data-aos="fade-up">
+      <div class="section-header" style="margin-top: 0;">
+        <span>🎂</span> ĐIỀU ƯỚC TUỔI 18
+      </div>
+      <p style="color: #666; font-size: 14px; margin-bottom: 16px;">
+        Nhắm mắt lại, ước một điều thật đẹp và chạm vào chiếc bánh để thổi nến nhé!
+      </p>
+
+      <button class="candle-btn" id="candle-btn" onclick="blowCandle()">🎂</button>
+      <div id="candle-status" style="font-size: 14.5px; font-weight: 700; color: var(--deep-pink); margin-top: 10px;">
+        (Chạm vào bánh kem để thổi nến ✨)
+      </div>
+
+      <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ffd1dc;">
+        <h3 style="font-family: 'Montserrat', sans-serif; color: var(--deep-pink); font-size: 18px; margin-bottom: 8px;">
+          HAPPY 18TH BIRTHDAY DIỆU HIỀN! 💖
+        </h3>
+        <p style="color: #777; font-size: 14px; line-height: 1.6;">
+          Chúc cho mọi ước mơ của em ở tuổi 18 đều từng bước trở thành hiện thực.<br>
+          Gia đình luôn yêu thương và tự hào về em!
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const disc = document.getElementById('disc');
+
+    function openBirthdayStory() {
+      audio.play().then(() => {
+        disc.classList.remove('disc-paused');
+      }).catch(err => {
+        console.log("Cần chạm để phát nhạc:", err);
+      });
+
+      const gate = document.getElementById('gate-screen');
+      gate.style.opacity = '0';
+      gate.style.transform = 'translateY(-100%)';
+
+      setTimeout(() => {
+        gate.style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('music-btn').style.display = 'flex';
+        
+        AOS.init({
+          duration: 850,
+          once: false,
+          offset: 40
+        });
+      }, 700);
+
+      triggerConfetti();
+      setInterval(createFloatingPetal, 400);
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        audio.play();
+        disc.classList.remove('disc-paused');
+      } else {
+        audio.pause();
+        disc.classList.add('disc-paused');
+      }
+    }
+
+    // Logic Carousel Slider
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.studio-slide');
+    const captions = [
+      "Tự tin bước qua cánh cửa trưởng thành 📖",
+      "Luôn tràn đầy đam mê và giai điệu tươi vui 🎧"
+    ];
+
+    function showSlide(index) {
+      slides.forEach(s => s.classList.remove('active'));
+      currentSlideIndex = (index + slides.length) % slides.length;
+      slides[currentSlideIndex].classList.add('active');
+      document.getElementById('slide-caption').innerText = captions[currentSlideIndex];
+    }
+
+    function nextSlide() { showSlide(currentSlideIndex + 1); }
+    function prevSlide() { showSlide(currentSlideIndex - 1); }
+
+    // Nghi thức thổi nến
+    function blowCandle() {
+      const btn = document.getElementById('candle-btn');
+      const status = document.getElementById('candle-status');
+      
+      btn.style.animation = 'none';
+      btn.innerHTML = '🍰';
+      status.innerHTML = '🎉 Nến đã tắt! Chúc điều ước của Diệu Hiền thành hiện thực! ✨';
+      status.style.color = '#2e7d32';
+
+      const end = Date.now() + (4 * 1000);
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 65,
+          origin: { x: 0 },
+          colors: ['#ff8da1', '#ffccd8', '#ffd166', '#a0c4ff']
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 65,
+          origin: { x: 1 },
+          colors: ['#ff8da1', '#ffccd8', '#ffd166', '#a0c4ff']
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    }
+
+    function triggerConfetti() {
+      const end = Date.now() + (3.5 * 1000);
+      const colors = ['#ff8da1', '#ffb6c1', '#ffd166', '#a0c4ff'];
+
+      (function frame() {
+        confetti({
+          particleCount: 4,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0 },
+          colors: colors
+        });
+        confetti({
+          particleCount: 4,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1 },
+          colors: colors
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    }
+
+    function createFloatingPetal() {
+      const item = document.createElement('div');
+      item.classList.add('floating-item');
+      const icons = ['🌸', '✨', '💖', '🌷', '🎀'];
+      item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+      item.style.left = Math.random() * 100 + 'vw';
+      item.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      item.style.opacity = Math.random() * 0.7 + 0.3;
+      item.style.fontSize = (Math.random() * 10 + 14) + 'px';
+      document.body.appendChild(item);
+
+      setTimeout(() => { item.remove(); }, 7000);
+    }
+  </script>
+</body>
+</html>
